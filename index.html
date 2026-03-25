@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI资讯聚合 - AI News Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+        }
+        
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            opacity: 0.9;
+        }
+        
+        nav {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        nav a:hover, nav a.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            font-size: 1.25rem;
+        }
+        
+        .card .meta {
+            color: var(--text-light);
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card p {
+            color: var(--text);
+            margin-bottom: 1rem;
+        }
+        
+        .card ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .tool-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .tool-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .tool-card .category {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+        
+        .tool-card .price {
+            color: #10b981;
+            font-weight: 600;
+            margin: 0.5rem 0;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .comparison-table tr:hover {
+            background: #f1f5f9;
+        }
+        
+        .source-note {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            font-style: italic;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .tab:hover, .tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .prompt-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            font-family: monospace;
+            margin: 1rem 0;
+            overflow-x: auto;
+        }
+        
+        footer {
+            background: var(--text);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            
+            nav ul {
+                gap: 0.5rem;
+            }
+            
+            .comparison-table {
+                font-size: 0.875rem;
+            }
+            
+            .comparison-table th, .comparison-table td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🤖 AI资讯聚合</h1>
+        <p>AI发展动态 · 工具对比 · 使用指南</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="active" data-section="trends">发展动态</a></li>
+            <li><a href="#" data-section="tools">AI工具</a></li>
+            <li><a href="#" data-section="coding">编程工具</a></li>
+            <li><a href="#" data-section="ppt">PPT工具</a></li>
+            <li><a href="#" data-section="prompt">提示词指南</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <!-- 发展动态 -->
+        <section id="trends" class="section active">
+            <h2 class="section-title">📈 AI发展动态 (2026年3月)</h2>
+            
+            <div class="card">
+                <h3>GPT-5.4 发布 - 首个具有原生计算机使用能力的通用模型</h3>
+                <p class="meta">来源: OpenAI官方博客 | 2026年3月5日</p>
+                <p>OpenAI发布GPT-5.4，这是首个具有原生计算机使用能力的通用模型。模型可自主操作计算机，完成跨应用程序的复杂工作流。支持高达100万token的上下文长度。</p>
+                <ul>
+                    <li><strong>GDPval基准:</strong> 83.0% vs GPT-5.2的70.9%</li>
+                    <li><strong>SWE-Bench Pro:</strong> 57.7%准确率</li>
+                    <li><strong>计算机使用能力:</strong> 可编写代码操作计算机、响应截图发出键盘鼠标命令</li>
+                    <li><strong>事实准确性:</strong> 比GPT-5.2低33%的错误率</li>
+                </ul>
+                <a href="https://openai.com/index/introducing-gpt-5-4/" target="_blank" class="btn">查看官方发布</a>
+                <div class="source-note">来源: OpenAI官方博客, The Verge, Fortune</div>
+            </div>
+            
+            <div class="card">
+                <h3>Claude 5 推理突破 - GPQA Diamond 87.3%</h3>
+                <p class="meta">来源: Claude官方 | 2026年3月3日</p>
+                <p>Anthropic发布Claude 5，在GPQA Diamond（研究生水平问答基准）上达到87.3%，首次突破85%门槛。人类专家在该基准上的 agreement 仅为87.9%。</p>
+                <ul>
+                    <li><strong>Claude 5 Opus:</strong> 87.3%</li>
+                    <li><strong>GPT-5:</strong> 81.1%</li>
+                    <li><strong>Claude 4.5 Opus:</strong> 74.8%</li>
+                    <li><strong>Gemini 3 Pro:</strong> 78.4%</li>
+                </ul>
+                <div class="source-note">来源: Claude官方, AI News报道</div>
+            </div>
+            
+            <div class="card">
+                <h3>DeepSeek V4 - 开源万亿参数AI模型</h3>
+                <p class="meta">来源: Kersai研究 | 2026年3月</p>
+                <p>DeepSeek V4发布，1万亿参数开源模型，性能与美国前沿模型相当。中国AI模型发布速度加快，2026年Q1已有255+模型发布，平均每72小时一个重大发布。</p>
+                <div class="source-note">来源: Kersai AI研究团队</div>
+            </div>
+            
+            <div class="card">
+                <h3>NVIDIA Nemotron 3 Super - 代理AI效率提升5倍</h3>
+                <p class="meta">来源: NVIDIA官方博客 | 2026年3月</p>
+                <p>NVIDIA发布Nemotron 3 Super，采用混合MoE架构，120亿参数中仅120亿激活，提供高达5倍的吞吐量和2倍的准确率提升。</p>
+                <ul>
+                    <li><strong>架构:</strong> Mamba层 + Transformer层混合</li>
+                    <li><strong>专家数量:</strong> 12B激活/120B总参数</li>
+                    <li><strong>应用:</strong> 软件开发代理、金融分析代理</li>
+                </ul>
+                <a href="https://blogs.nvidia.com/blog/nemotron-3-super-agentic-ai" target="_blank" class="btn">查看官方发布</a>
+                <div class="source-note">来源: NVIDIA官方博客</div>
+            </div>
+            
+            <div class="card">
+                <h3>Yann LeCun离开Meta，融资10亿美元</h3>
+                <p class="meta">来源: Kersai研究 | 2026年3月</p>
+                <p>深度学习之父Yann LeCun离开Meta，创办新公司并获得10亿美元融资，致力于开发完全不同的AI方法。</p>
+                <div class="source-note">来源: Kersai AI研究团队</div>
+            </div>
+        </section>
+        
+        <!-- AI工具概览 -->
+        <section id="tools" class="section">
+            <h2 class="section-title">🛠️ AI工具对比</h2>
+            
+            <div class="tabs">
+                <button class="tab active" data-category="all">全部</button>
+                <button class="tab" data-category="coding">编程</button>
+                <button class="tab" data-category="ppt">PPT</button>
+                <button class="tab" data-category="writing">文案</button>
+                <button class="tab" data-category="image">图像</button>
+            </div>
+            
+            <div class="grid" id="tools-grid">
+                <!-- 编程工具 -->
+                <div class="tool-card" data-category="coding">
+                    <div class="category">编程开发</div>
+                    <h3>Claude Code</h3>
+                    <div class="price">$20-200/月</div>
+                    <p>终端原生自主代理，可自主规划、编辑、测试和迭代数十个文件。适合复杂架构任务。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 深度推理、自主执行、Token效率高(比Cursor少5.5倍)</li>
+                        <li><strong>适用:</strong> 复杂后端系统、基础设施、逻辑密集代码</li>
+                    </ul>
+                    <a href="https://www.anthropic.com/claude-code" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="coding">
+                    <div class="category">编程开发</div>
+                    <h3>Cursor</h3>
+                    <div class="price">$20-40/月</div>
+                    <p>AI原生IDE（VS Code分支），深度集成AI功能，支持多文件编辑、代码补全。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 视觉体验好、语义搜索、Tab补全优秀</li>
+                        <li><strong>适用:</strong> 前端、全栈、产品开发</li>
+                    </ul>
+                    <a href="https://cursor.sh" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="coding">
+                    <div class="category">编程开发</div>
+                    <h3>GitHub Copilot</h3>
+                    <div class="price">$10-39/月</div>
+                    <p>IDE扩展形式的AI编码助手，最广泛采用，集成VS Code、JetBrains等。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 易于采用、价格最低、与GitHub生态深度集成</li>
+                        <li><strong>适用:</strong> 日常代码补全、简单任务</li>
+                    </ul>
+                    <a href="https://github.com/features/copilot" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="coding">
+                    <div class="category">编程开发</div>
+                    <h3>Kimi Code</h3>
+                    <div class="price">免费/付费版$19起</div>
+                    <p>Moonshot AI推出的终端编程助手，基于K2思考模型，支持100个并行代理。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 免费版本可用、多代理能力、API成本低</li>
+                        <li><strong>适用:</strong> 预算有限的开发者</li>
+                    </ul>
+                    <a href="https://kimi.moonshot.cn" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <!-- PPT工具 -->
+                <div class="tool-card" data-category="ppt">
+                    <div class="category">PPT制作</div>
+                    <h3>Kimi AI Slides</h3>
+                    <div class="price">免费</div>
+                    <p>基于K2思考模型（1万亿参数），支持文档转PPT、网页转PPT、OK Computer自主代理模式。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 免费、200-300次连续工具调用、Nano Banana Pro视觉生成</li>
+                        <li><strong>生成时间:</strong> 68秒</li>
+                    </ul>
+                    <a href="https://kimi.moonshot.cn" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="ppt">
+                    <div class="category">PPT制作</div>
+                    <h3>Gamma</h3>
+                    <div class="price">免费/$8-18/月</div>
+                    <p>AI演示文稿领域的默认推荐，输入提示选择主题即可生成。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 速度快、免费版慷慨、导出格式丰富</li>
+                        <li><strong>适用:</strong> 快速生成、需要网页发布</li>
+                    </ul>
+                    <a href="https://gamma.app" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="ppt">
+                    <div class="category">PPT制作</div>
+                    <h3>Beautiful.ai</h3>
+                    <div class="price">$12-40/月</div>
+                    <p>品牌一致性优先，智能幻灯片自动格式化，符合品牌指南。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 品牌控制、模板锁定、专业外观</li>
+                        <li><strong>适用:</strong> 品牌团队、营销机构</li>
+                    </ul>
+                    <a href="https://www.beautiful.ai" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="ppt">
+                    <div class="category">PPT制作</div>
+                    <h3>WPS AI Slides</h3>
+                    <div class="price">免费/付费版</div>
+                    <p>WPS Office内置AI，文档转PPT专家，完全PPTX原生兼容。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 400+专业主题、跨设备兼容、性价比高</li>
+                        <li><strong>适用:</strong> 中国用户、已有WPS会员</li>
+                    </ul>
+                    <a href="https://www.wps.com" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <!-- 文案工具 -->
+                <div class="tool-card" data-category="writing">
+                    <div class="category">文案写作</div>
+                    <h3>ChatGPT</h3>
+                    <div class="price">免费/$20-200/月</div>
+                    <p>OpenAI出品，最成熟的通用AI助手，文案、编程、推理全能。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 生态完整、插件丰富、最广泛使用</li>
+                        <li><strong>最新:</strong> GPT-5.4系列</li>
+                    </ul>
+                    <a href="https://chat.openai.com" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="writing">
+                    <div class="category">文案写作</div>
+                    <h3>Claude</h3>
+                    <div class="price">免费/$20-200/月</div>
+                    <p>Anthropic出品，以推理能力见长，输出更有深度和一致性。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 推理能力强、长文本处理优秀、合约式指令</li>
+                        <li><strong>最新:</strong> Claude 5 Opus</li>
+                    </ul>
+                    <a href="https://claude.ai" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <!-- 图像工具 -->
+                <div class="tool-card" data-category="image">
+                    <div class="category">图像生成</div>
+                    <h3>Midjourney</h3>
+                    <div class="price">$10-30/月</div>
+                    <p>最高质量的AI图像生成之一，以艺术风格著称。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 艺术质量最高、社区活跃、持续进化</li>
+                        <li><strong>适用:</strong> 创意图像、艺术创作</li>
+                    </ul>
+                    <a href="https://www.midjourney.com" target="_blank" class="btn">访问官网</a>
+                </div>
+                
+                <div class="tool-card" data-category="image">
+                    <div class="category">图像生成</div>
+                    <h3>DALL-E</h3>
+                    <div name="price">免费/$15/月起</div>
+                    <p>OpenAI图像生成模型，深度集成ChatGPT。</p>
+                    <ul>
+                        <li><strong>优势:</strong> 与GPT集成、最易使用、GPT-5.4图像增强</li>
+                        <li><strong>最新:</strong> DALL-E 4</li>
+                    </ul>
+                    <a href="https://openai.com/dall-e-3" target="_blank" class="btn">访问官网</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 编程工具详情 -->
+        <section id="coding" class="section">
+            <h2 class="section-title">💻 编程AI工具深度对比</h2>
+            
+            <div class="card">
+                <h3>Claude Code vs Cursor vs GitHub Copilot 详细对比</h3>
+                <p class="meta">来源: 多个开发者社区实测 (2026年3月)</p>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>特性</th>
+                        <th>Claude Code</th>
+                        <th>Cursor</th>
+                        <th>GitHub Copilot</th>
+                    </tr>
+                    <tr>
+                        <td>界面</td>
+                        <td>终端/CLI</td>
+                        <td>AI原生IDE (VS Code分支)</td>
+                        <td>IDE扩展</td>
+                    </tr>
+                    <tr>
+                        <td>主要模型</td>
+                        <td>Claude Opus/Sonnet</td>
+                        <td>多模型(Claude、GPT等)</td>
+                        <td>GPT-4o</td>
+                    </tr>
+                    <tr>
+                        <td>代码补全</td>
+                        <td>无</td>
+                        <td>最佳</td>
+                        <td>优秀</td>
+                    </tr>
+                    <tr>
+                        <td>多文件编辑</td>
+                        <td>优秀(自主)</td>
+                        <td>良好</td>
+                        <td>一般</td>
+                    </tr>
+                    <tr>
+                        <td>价格</td>
+                        <td>$20-200/月</td>
+                        <td>$20-40/月</td>
+                        <td>$10-39/月</td>
+                    </tr>
+                    <tr>
+                        <td>开发者满意度</td>
+                        <td>46%</td>
+                        <td>19%</td>
+                        <td>9%</td>
+                    </tr>
+                </table>
+                
+                <h3 style="margin-top: 1.5rem;">使用建议</h3>
+                <ul>
+                    <li><strong>初级开发者:</strong> GitHub Copilot - 补全帮助学习模式</li>
+                    <li><strong>中级开发者:</strong> Cursor - 多文件编辑和快速迭代</li>
+                    <li><strong>高级开发者:</strong> Claude Code - 深度推理和自主执行</li>
+                    <li><strong>最佳实践:</strong> Cursor日常开发 + Claude Code复杂任务</li>
+                </ul>
+                
+                <div class="source-note">数据来源: DEV Community, Andrey Markin, The Collective 等开发者社区实测</div>
+            </div>
+            
+            <div class="card">
+                <h3>Claude Code 最佳实践</h3>
+                <p>Claude Code是一个终端原生自主代理，需要建立清晰的需求文档以发挥最大价值：</p>
+                
+                <h4 style="margin: 1rem 0;">CLAUDE.md 项目规范文件</h4>
+                <div class="prompt-box">
+# 项目名称
+项目描述
+
+## 技术栈
+- Frontend: React 18, TypeScript
+- Backend: Node.js, PostgreSQL
+
+## 代码规范
+- 使用函数式组件
+- 组件放在 components/ 目录
+- 样式使用 CSS Modules
+
+## 重要文件
+- src/App.tsx - 主应用
+- src/api/ - API 调用
+</div>
+                
+                <h4 style="margin: 1rem 0;">Claude Code 使用技巧</h4>
+                <ul>
+                    <li><strong>明确任务目标:</strong> "修复登录页的CSRF漏洞" 而非 "看看登录有什么问题"</li>
+                    <li><strong>提供上下文:</strong> 告诉它项目结构、技术栈、已尝试的方法</li>
+                    <li><strong>使用约束:</strong> "使用React hooks，不要class组件"</li>
+                    <li><strong>分步执行:</strong> 复杂任务分多个步骤，避免一次要求太多</li>
+                    <li><strong>审查结果:</strong> 始终审查生成的代码，AI可能会出错</li>
+                </ul>
+                
+                <a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" class="btn">查看Claude Code文档</a>
+            </div>
+        </section>
+        
+        <!-- PPT工具 -->
+        <section id="ppt" class="section">
+            <h2 class="section-title">📊 PPT制作AI工具对比</h2>
+            
+            <div class="card">
+                <h3>AI PPT工具综合对比 (2026)</h3>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>工具</th>
+                        <th>价格</th>
+                        <th>生成时间</th>
+                        <th>最佳场景</th>
+                        <th>导出格式</th>
+                    </tr>
+                    <tr>
+                        <td>Kimi AI Slides</td>
+                        <td>免费</td>
+                        <td>68秒</td>
+                        <td>研究深度内容</td>
+                        <td>PPTX, PDF</td>
+                    </tr>
+                    <tr>
+                        <td>Gamma</td>
+                        <td>免费/$8/月</td>
+                        <td>2分14秒</td>
+                        <td>快速生成</td>
+                        <td>Web链接, PDF, PPTX</td>
+                    </tr>
+                    <tr>
+                        <td>NotebookLM Slides</td>
+                        <td>免费</td>
+                        <td>2-3分钟</td>
+                        <td>基于文档</td>
+                        <td>PPTX</td>
+                    </tr>
+                    <tr>
+                        <td>Beautiful.ai</td>
+                        <td>$12/月</td>
+                        <td>手动</td>
+                        <td>品牌一致性</td>
+                        <td>PPTX, PDF</td>
+                    </tr>
+                    <tr>
+                        <td>WPS AI Slides</td>
+                        <td>免费/付费</td>
+                        <td>较快</td>
+                        <td>中国用户</td>
+                        <td>PPTX原生</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <div class="card">
+                <h3>Kimi AI Slides 使用指南</h3>
+                <p>Kimi是Moonshot AI推出的AI助手，其PPT生成能力基于K2 Thinking模型：</p>
+                
+                <h4 style="margin: 1rem 0;">三种输入方式</h4>
+                <ul>
+                    <li><strong>文档上传:</strong> 支持DOC, DOCX, PDF, PPT, PPTX, TXT, MD, XLS, XLSX, CSV, HTML, EPUB (10MB以内)</li>
+                    <li><strong>文本提示:</strong> 直接描述想要的主题</li>
+                    <li><strong>网页链接:</strong> 输入URL自动提取内容</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0;">OK Computer 代理模式</h4>
+                <p>高级代理模式，可进行200-300次连续工具调用，无需人工干预：</p>
+                <div class="prompt-box">
+输入示例：
+"帮我创建一个关于2026年AI发展趋势的演示文稿，包含至少10页，需要有数据图表和案例分析"
+</div>
+                
+                <h4 style="margin: 1rem 0;">使用技巧</h4>
+                <ul>
+                    <li><strong>内容详细:</strong> 提供越详细的文档/提示，生成质量越高</li>
+                    <li><strong>选择Adagio模式:</strong> 免费用户推荐，速度快</li>
+                    <li><strong>后期编辑:</strong> 导出PPTX后用PowerPoint精修</li>
+                    <li><strong>Nano Banana Pro:</strong> 付费模式可生成更高质量图片</li>
+                </ul>
+                
+                <a href="https://kimi.moonshot.cn" target="_blank" class="btn">访问Kimi</a>
+                <div class="source-note">来源: AI Tool Analysis, WPS Blog, Alai Blog</div>
+            </div>
+        </section>
+        
+        <!-- 提示词指南 -->
+        <section id="prompt" class="section">
+            <h2 class="section-title">📝 提示词工程指南 (2026)</h2>
+            
+            <div class="card">
+                <h3>2026年提示词最佳实践</h3>
+                <p class="meta">来源: Prompt Builder, UC Strategies, Zylos Research</p>
+                
+                <h4 style="margin: 1rem 0;">核心原则</h4>
+                <ul>
+                    <li><strong>具体明确:</strong> 模糊的提示产生模糊的结果</li>
+                    <li><strong>提供上下文:</strong> 解释"为什么"，不只是"是什么"</li>
+                    <li><strong>使用示例:</strong> 展示期望的输出格式</li>
+                    <li><strong>明确定义输出:</strong> 格式、长度、风格都要说清楚</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0;">RCCF框架 (2026年最有效)</h4>
+                <div class="prompt-box">
+Role (角色): 你是什么角色
+Context (背景): 任务背景和上下文  
+Constraint (约束): 限制条件和要求
+Format (格式): 输出格式规范
+</div>
+                
+                <h4 style="margin: 1rem 0;">检查清单 (每次提示前使用)</h4>
+                <ul>
+                    <li>✅ 成功标准：什么是"完成"？如何判断？</li>
+                    <li>✅ 输出契约：格式、长度、语调、可测试</li>
+                    <li>✅ 约束条件：范围、假设、排除项</li>
+                    <li>✅ 输入材料：必要的上下文和数据</li>
+                    <li>✅ 示例：1-3个格式/风格示例</li>
+                    <li>✅ 验证：简短的检查清单</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>不同模型的提示技巧</h3>
+                
+                <h4 style="margin: 1rem 0;">ChatGPT/GPT-5</h4>
+                <ul>
+                    <li>使用明确的格式和约束</li>
+                    <li>适合代码和结构化输出</li>
+                    <li>支持System Prompt自定义</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0;">Claude</h4>
+                <ul>
+                    <li>擅长"合约式"指令</li>
+                    <li>加入评估/批评步骤效果更好</li>
+                    <li>使用XML标签分隔输入部分</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0;">Gemini</h4>
+                <ul>
+                    <li>多模态能力强</li>
+                    <li>适合复杂推理任务</li>
+                    <li>结构化输出表现好</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3>常见错误 (2026年仍存在)</h3>
+                <ul>
+                    <li><strong>关键词堆砌:</strong> 冗长的指令列表没有优先级</li>
+                    <li><strong>缺乏成功标准:</strong> 没有定义什么是"好"</li>
+                    <li><strong>一次成型:</strong> 没有自检、没有迭代</li>
+                    <li><strong>假设模型知道:</strong> 没提供足够的上下文</li>
+                </ul>
+                
+                <h4 style="margin: 1rem 0;">专业提示词结构</h4>
+                <div class="prompt-box">
+### 角色
+你是一位资深软件架构师
+
+### 任务
+审查以下代码的架构问题
+
+### 上下文
+项目是一个微服务架构的电商系统
+使用Go语言开发
+目前遇到性能瓶颈
+
+### 约束
+- 关注可扩展性
+- 考虑成本优化
+- 保持代码简洁
+
+### 输出格式
+1. 问题列表（按严重程度排序）
+2. 建议的改进方案
+3. 优先级评估
+</div>
+                
+                <div class="source-note">来源: Prompt Builder, UC Strategies, Keep My Prompts</div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <p>AI资讯聚合网站 | 信息来源: 官方公开资料</p>
+        <p style="font-size: 0.875rem; opacity: 0.7; margin-top: 0.5rem;">
+            本网站所有信息均来自公开权威来源，不包含任何虚构内容
+        </p>
+    </footer>
+    
+    <script>
+        // 导航切换
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.dataset.section;
+                
+                // 更新导航状态
+                document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                // 显示对应section
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                document.getElementById(section).classList.add('active');
+            });
+        });
+        
+        // 工具分类筛选
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.dataset.category;
+                
+                // 更新tab状态
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 筛选工具卡片
+                document.querySelectorAll('.tool-card').forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

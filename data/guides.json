@@ -1,0 +1,104 @@
+[
+  {
+    "id": "cursor",
+    "title": "Cursor 高效使用指南",
+    "category": "编程工具",
+    "content": {
+      "requirements": {
+        "title": "1. 建立需求文档",
+        "description": "创建 requirements.md 文件，包含：",
+        "items": [
+          "项目目标与功能范围",
+          "技术栈要求（如React + TypeScript）",
+          "文件结构与组件划分",
+          "接口定义与数据格式"
+        ]
+      },
+      "prompting": {
+        "title": "2. 提示词工程最佳实践",
+        "example": "// 好的提示词示例：\n\"请根据requirements.md实现用户认证模块，\n使用TypeScript，遵循现有代码风格。\""
+      },
+      "strategy": {
+        "title": "3. Agent任务分配策略",
+        "items": [
+          "将大任务拆分为小模块（每个<200行代码）",
+          "使用@explore理解代码库",
+          "明确指定输出格式与错误处理方式",
+          "使用Background Agents处理批量重构任务"
+        ]
+      },
+      "warnings": [
+        "不要一次性请求生成过多代码",
+        "始终审查AI生成的边界条件处理",
+        "复杂逻辑需人工验证"
+      ]
+    }
+  },
+  {
+    "id": "claude-code",
+    "title": "Claude Code 使用指南",
+    "category": "编程工具",
+    "content": {
+      "requirements": {
+        "title": "1. 创建CLAUDE.md项目规范文件",
+        "example": "# 项目名称\n项目描述\n\n## 技术栈\n- Frontend: React 18, TypeScript\n- Backend: Node.js, PostgreSQL\n\n## 代码规范\n- 使用函数式组件\n- 组件放在 components/ 目录\n\n## 重要文件\n- src/App.tsx - 主应用"
+      },
+      "tips": {
+        "title": "2. 使用技巧",
+        "items": [
+          "明确任务目标：\"修复登录页的CSRF漏洞\" 而非 \"看看登录有什么问题\"",
+          "提供上下文：告诉它项目结构、技术栈、已尝试的方法",
+          "使用约束：\"使用React hooks，不要class组件\"",
+          "分步执行：复杂任务分多个步骤，避免一次要求太多",
+          "审查结果：始终审查生成的代码，AI可能会出错"
+        ]
+      }
+    }
+  },
+  {
+    "id": "kimi-ppt",
+    "title": "Kimi PPT生成技巧",
+    "category": "办公效率",
+    "content": {
+      "entry": {
+        "title": "入口方式",
+        "items": [
+          "方式1：左侧栏「Kimi+」→ 选择「新PPT助手」",
+          "方式2：对话框输入「@PPT助手」直接唤起"
+        ]
+      },
+      "prompt_template": {
+        "title": "高效提示词模板",
+        "example": "\"制作一份关于[主题]的PPT，要求：\n1) 面向[目标受众，如：投资人/学生/客户]\n2) 包含[具体章节，如：市场分析、产品优势、财务预测]\n3) 风格要求[商务/学术/简约]\n4) 页数控制在15页以内\""
+      },
+      "optimization": {
+        "title": "文档转PPT优化",
+        "items": [
+          "上传前确保文档有清晰的标题和小标题",
+          "补充指令：\"把市场预测表格转成折线图\"",
+          "生成后检查顶部信息源，确保数据准确",
+          "利用在线编辑器调整细节后导出"
+        ]
+      }
+    }
+  },
+  {
+    "id": "token-management",
+    "title": "Token消耗管理与查看",
+    "category": "成本控制",
+    "content": {
+      "check_locations": [
+        { "platform": "OpenAI", "location": "Settings → Usage" },
+        { "platform": "Anthropic", "location": "Console → Usage" },
+        { "platform": "Cursor", "location": "Settings → Cursor Settings → Usage" },
+        { "platform": "Kimi/DeepSeek", "location": "开放平台 → 费用中心" }
+      ],
+      "optimization": [
+        "使用Prompt Caching（OpenAI/Claude支持90%折扣）",
+        "合理设置max_tokens避免浪费",
+        "批量处理使用Batch API（50%折扣）",
+        "DeepSeek夜间优惠时段（如适用）"
+      ]
+    }
+  }
+]

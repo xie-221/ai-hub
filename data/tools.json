@@ -1,0 +1,166 @@
+{
+  "coding": [
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "category": "编程开发",
+      "tag": "AI原生IDE",
+      "price": "$20/月起",
+      "description": "基于VS Code的AI代码编辑器，支持多文件理解（128K上下文）、AI Agent工作流。2025年改为信用额度制，Auto模式几乎不消耗额度。",
+      "features": [
+        "支持Claude 4/GPT-4o等模型",
+        "Background Agents功能",
+        "代码重构与跨文件操作"
+      ],
+      "website": "https://cursor.com",
+      "guide": {
+        "requirements": "创建requirements.md文件，包含项目目标、技术栈、文件结构、接口定义",
+        "tips": "将大任务拆分为小模块，使用@explore理解代码库，明确指定输出格式"
+      }
+    },
+    {
+      "id": "copilot",
+      "name": "GitHub Copilot",
+      "category": "编程开发",
+      "tag": "IDE扩展",
+      "price": "$10/月起",
+      "description": "微软GitHub推出的AI编程助手，深度集成VS Code/JetBrains。2025年引入Premium Requests机制，支持Grok Code Fast 1模型。",
+      "features": [
+        "行级/函数级代码补全",
+        "Copilot Chat对话式编程",
+        "企业级安全与合规"
+      ],
+      "website": "https://github.com/features/copilot",
+      "guide": {
+        "requirements": "项目需求文档应包含明确的功能描述和预期输出",
+        "tips": "在注释中描述想要实现的功能，Copilot会自动补全代码"
+      }
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "category": "编程开发",
+      "tag": "终端工具",
+      "price": "包含在Claude Pro",
+      "description": "Anthropic推出的终端原生AI编程助手，支持项目级理解（200K tokens上下文），适合复杂代码库操作。",
+      "features": [
+        "自然语言代码编辑",
+        "测试生成与代码审查",
+        "Git集成与版本控制"
+      ],
+      "website": "https://claude.ai/code",
+      "guide": {
+        "requirements": "创建CLAUDE.md文件，包含项目说明、技术栈、代码规范、重要文件列表",
+        "tips": "使用自然语言描述任务目标，提供上下文和约束条件"
+      }
+    }
+  ],
+  "writing": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "category": "写作办公",
+      "tag": "通用写作",
+      "price": "免费/Plus $20",
+      "description": "OpenAI的旗舰对话模型，GPT-4o支持多模态理解。适合文案创作、内容改写、头脑风暴等场景。",
+      "features": [
+        "多模态理解",
+        "插件扩展",
+        "GPTs自定义"
+      ],
+      "website": "https://chat.openai.com"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "category": "写作办公",
+      "tag": "长文写作",
+      "price": "Pro $20/月",
+      "description": "Anthropic的Claude 3.7 Sonnet在长文本理解和创意写作方面表现优异，支持128K上下文，适合论文、报告等长文档创作。",
+      "features": [
+        "长文本处理",
+        "创意写作",
+        "代码辅助"
+      ],
+      "website": "https://claude.ai"
+    }
+  ],
+  "ppt": [
+    {
+      "id": "kimi-ppt",
+      "name": "Kimi PPT助手",
+      "category": "PPT生成",
+      "tag": "国产推荐",
+      "price": "免费",
+      "description": "基于K2模型的自研PPT生成工具，支持一句话生成、文档转PPT。模板丰富，完全免费不限量。",
+      "features": [
+        "支持Word/PDF/Excel转PPT",
+        "自动生成演讲备注",
+        "免费不限量使用"
+      ],
+      "website": "https://kimi.com/slides",
+      "guide": {
+        "requirements": "入口：左侧栏「Kimi+」→ 选择「新PPT助手」或对话框输入「@PPT助手」",
+        "tips": "提示词应包含：主题、目标受众、具体章节、风格要求、页数限制"
+      }
+    },
+    {
+      "id": "gamma",
+      "name": "Gamma",
+      "category": "PPT生成",
+      "tag": "国际流行",
+      "price": "免费/Plus $8/月",
+      "description": "界面简洁现代，设计感强，支持交互式演示。适合页数较少、侧重视觉呈现的项目汇报。",
+      "features": [
+        "设计感强",
+        "交互式演示",
+        "网页发布"
+      ],
+      "website": "https://gamma.app"
+    }
+  ],
+  "models": [
+    {
+      "id": "deepseek-v3",
+      "name": "DeepSeek-V3.2",
+      "category": "大模型",
+      "tag": "开源",
+      "price": "API: ¥0.5-4/M tokens",
+      "description": "深度求索最新开源模型，671B参数，支持128K上下文。采用稀疏注意力技术，API价格降低50%。",
+      "features": [
+        "开源可商用",
+        "稀疏注意力",
+        "低API价格"
+      ],
+      "website": "https://deepseek.com"
+    },
+    {
+      "id": "gpt-4.5",
+      "name": "GPT-4.5",
+      "category": "大模型",
+      "tag": "研究预览",
+      "price": "限制访问",
+      "description": "OpenAI迄今最大模型，扩展预训练提升模式识别能力。更高情商，更少幻觉，但Plus用户每周仅10条消息限制。",
+      "features": [
+        "最大参数",
+        "高情商",
+        "低幻觉"
+      ],
+      "website": "https://openai.com"
+    },
+    {
+      "id": "qwen",
+      "name": "通义千问",
+      "category": "大模型",
+      "tag": "国产",
+      "price": "阶梯计费",
+      "description": "通义千问Plus最新版支持1M上下文长度，中英文能力与工具调用增强。支持MCP协议。",
+      "features": [
+        "1M上下文",
+        "MCP协议支持",
+        "中文优化"
+      ],
+      "website": "https://chat.qwen.ai"
+    }
+  ]
+}

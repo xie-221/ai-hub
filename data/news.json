@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "title": "Claude 3.7 Sonnet & Claude Code 发布",
+    "date": "2025年2月24日",
+    "description": "Anthropic发布首个混合推理模型，支持\"标准模式\"快速响应和\"扩展思考模式\"逐步推理。支持128K tokens思考预算控制，在编码和Agent任务中表现卓越。同步推出Claude Code终端工具，支持AI原生编程。",
+    "source": "Anthropic官方发布"
+  },
+  {
+    "id": 2,
+    "title": "OpenAI GPT-4.5 研究预览版",
+    "date": "2025年2月27日",
+    "description": "OpenAI发布迄今最大、对话表现最佳的模型，扩展无监督学习提升模式识别与创意洞察能力。具备更高\"情商(EQ)\"，在写作、编程和解决实际问题任务中表现更自然。",
+    "source": "OpenAI官方帮助中心"
+  },
+  {
+    "id": 3,
+    "title": "Kimi 新PPT助手 & K2模型",
+    "date": "2025年1-2月",
+    "description": "月之暗面推出基于K2模型的全新自研PPT助手，支持一句话生成PPT、文档转PPT。K2模型（总参数1万亿，活跃参数326亿）在代码生成、数学推理方面表现优异。",
+    "source": "Kimi官方及技术博客"
+  },
+  {
+    "id": 4,
+    "title": "DeepSeek V3.2 正式版发布",
+    "date": "2025年12月1日",
+    "description": "深度求索发布V3.2正式版，引入稀疏注意力技术，API价格降低50%。模型支持思考/非思考双模式，上下文扩展至128K，Agent能力显著增强。",
+    "source": "DeepSeek官方API文档"
+  },
+  {
+    "id": 5,
+    "title": "通义千问 Qwen-Image-Edit & 桌面端",
+    "date": "2025年",
+    "description": "阿里发布Qwen-Image-Edit图像编辑模型，支持语义与外观双重编辑能力。Qwen Chat推出桌面客户端，支持一键唤起MCP协议，实现跨软件自动化任务执行。",
+    "source": "阿里云官方产品动态"
+  }
+]

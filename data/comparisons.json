@@ -1,0 +1,54 @@
+{
+  "coding": [
+    {
+      "tool": "Cursor",
+      "accuracy": "92%",
+      "context": "128K tokens (多文件)",
+      "price": "$20/月 (信用额度制)",
+      "scenario": "大型项目重构、跨文件操作"
+    },
+    {
+      "tool": "GitHub Copilot",
+      "accuracy": "85%",
+      "context": "8K tokens (文件级)",
+      "price": "$10/月",
+      "scenario": "日常编码补全、企业集成"
+    },
+    {
+      "tool": "Claude Code",
+      "accuracy": "95%",
+      "context": "200K tokens (项目级)",
+      "price": "$20/月 (Claude Pro)",
+      "scenario": "复杂逻辑推理、代码审查"
+    }
+  ],
+  "ppt": [
+    {
+      "tool": "Kimi PPT助手",
+      "price": "完全免费",
+      "pros": ["免费不限量", "支持文档直接转换", "中文优化最佳", "生成速度：约50秒/15页"],
+      "cons": [],
+      "recommend": "国内办公场景首选"
+    },
+    {
+      "tool": "Gamma",
+      "price": "免费/$8/月",
+      "pros": ["设计感强", "界面现代", "交互式演示支持"],
+      "cons": ["需科学上网", "免费版限制较多"],
+      "recommend": "视觉要求高的国际项目"
+    },
+    {
+      "tool": "Canva AI",
+      "price": "$15/月起",
+      "pros": ["设计资源丰富", "模板质量高"],
+      "cons": ["内容逻辑性较弱", "需人工调整结构"],
+      "recommend": "品牌宣传、营销材料"
+    }
+  ],
+  "token_pricing": [
+    { "model": "GPT-4.5", "input": "$75/M", "output": "$150/M" },
+    { "model": "Claude 3.7", "input": "$3/M", "output": "$15/M" },
+    { "model": "DeepSeek-V3.2", "input": "¥0.5-4/M", "output": "¥12/M" },
+    { "model": "Qwen-Plus", "input": "阶梯计费", "output": "阶梯计费" }
+  ]
+}
